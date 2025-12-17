@@ -1,0 +1,59 @@
+<div
+  class="d-flex align-items-center justify-content-center"
+  style="
+    min-height: 100vh;
+    background-image: url('images/login2.jpg');
+    background-size: cover;
+    background-position: center;
+  "
+>
+  <br />
+
+  <div class="wrapper">
+    <div class="card position-card">
+      <div class="container-fluid px-4">
+        <h1 class="text-grey mb-4">Rezervētās jahtas</h1>
+
+        @if (secondUtilities.visuPasakumaSignals().pasakumaArrays.length === 0) {
+        <div class="alert alert-info">Nav atrasta neviena rezervācija.</div>
+        }
+
+        <div class="row">
+          <div class="col-lg-6 col-md-6 mb-4">
+            <div class="d-flex justify-content-start mb-3">
+              <button class="btn btn-dark" type="button" (click)="navigateToMain()">Atpakaļ</button>
+            </div>
+            <div class="row">
+              @for (pasakums of secondUtilities.visuPasakumaSignals().pasakumaArrays; track
+              pasakums.id || $index) { @if (pasakums.jahtasNosaukums) {
+              <div class="col-12 mb-3">
+                <div class="card shadow" style="background-color: rgba(255, 255, 255, 0.5)">
+                  <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">{{ pasakums.jahtasNosaukums }}</h5>
+                  </div>
+                  <div class="card-body">
+                    <p class="mb-2"><strong>Apraksts:</strong> {{ pasakums.jahtasApraksts }}</p>
+                    <p class="mb-2"><strong>Datums:</strong> {{ pasakums.pasakumaDatums }}</p>
+                    <p class="mb-2"><strong>Laiks:</strong> {{ pasakums.pasakumaLaiks }}</p>
+                    <p class="mb-2"><strong>Vieta:</strong> {{ pasakums.pasakumaVieta }}</p>
+                    <p class="mb-3">
+                      <strong>Dalībnieku skaits:</strong> {{ pasakums.dalibniekuSkaits }}
+                    </p>
+                    <button
+                      class="btn btn-danger"
+                      type="button"
+                      (click)="dzestPasakumu(pasakums.id!)"
+                    >
+                      Dzēst pasākumu
+                    </button>
+                  </div>
+                </div>
+              </div>
+              } }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

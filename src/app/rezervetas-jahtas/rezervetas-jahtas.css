@@ -1,0 +1,18 @@
+.wrapper {
+  position: relative;
+  min-height: 10vh;
+}
+
+.position-card {
+  position: absolute;
+  top: 650px;    /* exact vertical position */
+  left: 10%;     /* horizontal reference */
+  transform: translateX(-20%);
+}
+@media (max-width: 768px) {
+  .position-card {
+    top: 600px;  /* adjust vertical position for smaller screens */
+    left: 50%;   /* center horizontally */
+    transform: translateX(-50%);
+  }
+}

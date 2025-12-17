@@ -1,0 +1,53 @@
+/* .hero {
+  position: relative;
+  min-height: 100vh;
+  background-image: url("./public/images/login.jpg");
+  background-size: cover;
+  background-position: center;
+} */
+
+/* Dark overlay over image */
+/* .hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+} */
+
+/* Content above overlay */
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+
+.login-card {
+  background-color: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(6px);
+}
+
+@supports not (backdrop-filter: blur(6px)) {
+  .login-card {
+    background-color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+}
+
+.login-card {
+  grid-column: 1;
+  justify-self: start;
+  margin-left: 4rem;
+}
+
+.login-position {
+  margin-top: 70vh;              /* main vertical position */
+  transform: translateY(-90%);   /* keeps visual balance */
+  display: flexbox;
+  align-items: center;
+  height: 30%;
+}

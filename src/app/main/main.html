@@ -1,0 +1,160 @@
+<div
+  class="bg d-flex align-items-center justify-content-center"
+  style="
+    background-image: url('images/login2.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    padding: 40px 0;
+  "
+>
+  <div class="container-fluid px-4">
+    <div class="row">
+      <div class="col-lg-4 col-md-5">
+        <div class="d-flex justify-content-start mb-3">
+          <button
+            class="btn btn-dark btn-lg px-4"
+            type="button"
+            (click)="navigateToRezervetasJahtas()"
+          >
+            Rezervētās jahtas
+          </button>
+        </div>
+        <div class="card shadow-lg" style="background-color: rgba(255, 255, 255, 0.5)">
+          <div class="card-header bg-dark text-white">
+            <h2 class="mb-0">Pievienot jaunu jahtu</h2>
+          </div>
+          <div class="card-body">
+            <form>
+              <div class="mb-3">
+                <label for="jahtasNosaukums" class="form-label fw-bold">Jahtas nosaukums:</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="jahtasNosaukums"
+                  placeholder="Ievadiet jahtas nosaukumu"
+                  [field]="pasakumaForma.jahtasNosaukums"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="jahtasApraksts" class="form-label fw-bold">Jahtas apraksts:</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="jahtasApraksts"
+                  placeholder="Ievadiet jahtas aprakstu"
+                  [field]="pasakumaForma.jahtasApraksts"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="rezervacijasDatums" class="form-label fw-bold"
+                  >Jahtas rezervācijas datums:</label
+                >
+                <input
+                  type="date"
+                  class="form-control"
+                  id="pasakumaDatums"
+                  [field]="pasakumaForma.pasakumaDatums"
+                />
+                <small class="text-muted">Var izvēlēties tikai šodienas vai nākotnes datumu</small>
+              </div>
+
+              <div class="mb-3">
+                <label for="rezervacijasLaiks" class="form-label fw-bold"
+                  >Jahtas rezervācijas laiks:</label
+                >
+                <input
+                  type="time"
+                  class="form-control"
+                  id="rezervacijasLaiks"
+                  [field]="pasakumaForma.pasakumaLaiks"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="pasakumaVieta" class="form-label fw-bold">Pasākuma vieta:</label>
+                <select
+                  class="form-select"
+                  id="pasakumaVieta"
+                  [field]="pasakumaForma.pasakumaVieta"
+                >
+                  <option value="" disabled selected>Izvēlieties vietu</option>
+                  <option value="Split">Split</option>
+                  <option value="Trogir">Trogir</option>
+                  <option value="Zadar">Zadar</option>
+                  <option value="Pula">Pula</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="dalibniekuSkaits" class="form-label fw-bold"
+                  >Maksimālais dalībnieku skaits:</label
+                >
+                <input
+                  type="number"
+                  class="form-control"
+                  id="dalibniekuSkaits"
+                  placeholder="Ievadiet dalībnieku skaitu"
+                  [field]="pasakumaForma.dalibniekuSkaits"
+                />
+              </div>
+
+              <div class="d-grid gap-2">
+                <button class="btn btn-dark" type="button" (click)="pievienotPasakumu()">
+                  Pievienot jahtu
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 col-md-6 mb-4">
+        <div class="row">
+          @for (pasakums of visuPasakumaSignals().pasakumaArrays; track pasakums.id || $index) { @if
+          (pasakums.jahtasNosaukums) {
+          <div class="col-12 mb-3">
+            <div class="card shadow" style="background-color: rgba(255, 255, 255, 0.7)">
+              <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">{{ pasakums.jahtasNosaukums }}</h5>
+              </div>
+              <div class="card-body">
+                <p class="mb-2"><strong>Apraksts:</strong> {{ pasakums.jahtasApraksts }}</p>
+                <p class="mb-2"><strong>Datums:</strong> {{ pasakums.pasakumaDatums }}</p>
+                <p class="mb-2"><strong>Laiks:</strong> {{ pasakums.pasakumaLaiks }}</p>
+                <p class="mb-2"><strong>Vieta:</strong> {{ pasakums.pasakumaVieta }}</p>
+                <p class="mb-3">
+                  <strong>Dalībnieki:</strong>
+                  {{ pasakums.pieteikusiesDalibnieki || 0 }} / {{ pasakums.dalibniekuSkaits }}
+                  @if ((pasakums.pieteikusiesDalibnieki || 0) >= pasakums.dalibniekuSkaits) {
+                  <span class="badge bg-danger ms-2">Pilns</span>
+                  }
+                </p>
+                <div class="d-grid gap-2">
+                  <button
+                    class="btn btn-success"
+                    type="button"
+                    (click)="pieteiktiesPasakumam(pasakums)"
+                    [disabled]="(pasakums.pieteikusiesDalibnieki || 0) >= pasakums.dalibniekuSkaits"
+                  >
+                    Pieteikties
+                  </button>
+                  <button
+                    class="btn btn-warning"
+                    type="button"
+                    (click)="atteiktiesNoPasakuma(pasakums)"
+                  >
+                    Atteikties
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          } }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

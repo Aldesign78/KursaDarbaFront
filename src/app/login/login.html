@@ -1,0 +1,77 @@
+<div
+  class="bg"
+  style="
+    background-image: url('images/login2.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    padding: 40px 0;
+  "
+>
+  <div class="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="login-card-wrapper">
+        <div
+          class="card shadow login-card"
+          style="background-color: rgba(255, 255, 255, 0.5)"
+          position="center"
+        >
+          <div class="card-header bg-dark text-white text-center">
+            <h2 class="mb-0">Pieteikšanās</h2>
+          </div>
+          <div class="card-body">
+            <form>
+              <div class="mb-3">
+                <label for="username" class="form-label fw-bold">Lietotājvārds:</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="username"
+                  placeholder="Ievadiet lietotājvārdu"
+                  [value]="username()"
+                  (input)="username.set($any($event.target).value)"
+                />
+                @if (usernameError()) {
+                <div class="error text-danger mt-1">{{ usernameError() }}</div>
+                }
+              </div>
+              <div class="mb-3">
+                <label for="password" class="form-label fw-bold">Parole:</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="password"
+                  placeholder="Ievadiet paroli"
+                  [value]="password()"
+                  (input)="password.set($any($event.target).value)"
+                />
+                @if (passwordError()) {
+                <div class="error text-danger mt-1">{{ passwordError() }}</div>
+                }
+              </div>
+              @if (error()) {
+              <div class="alert alert-danger" role="alert">{{ error() }}</div>
+              }
+              <div class="d-grid gap-2">
+                <button
+                  class="btn btn-dark"
+                  type="button"
+                  (click)="onSubmit()"
+                  [disabled]="formInvalid() || isSubmitting()"
+                >
+                  @if (isSubmitting()) { <span>Pieslēdzas...</span> } @else {
+                  <span>Pieteikties</span> }
+                </button>
+                <button class="btn btn-outline-secondary" type="button" (click)="onSignUp()">
+                  Reģistrēties
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

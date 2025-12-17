@@ -1,0 +1,11 @@
+.wrapper {
+  position: relative;
+  min-height: 100vh;
+}
+
+.position-card {
+  position: absolute;
+  top: 650px;    /* exact vertical position */
+  left: 50%;     /* horizontal reference */
+  transform: translateX(-50%);
+}
